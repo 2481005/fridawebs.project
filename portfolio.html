@@ -1,0 +1,161 @@
+<!-- Frida Carolina - 2481005 (Website 1) -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio | Frida Carolina</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            peach: {
+              50: "#F4DODC",
+              100: "#EAB9CE",
+              200: "#F69BBE",
+              500: "#ED78A4",
+              600: "#EB5E92"
+            },
+            skytheme: {
+              50: "#DDE8FO",
+              100: "#97CBDC",
+              200: "#018ABD",
+              600: "#004581",
+              700: "#001B48"
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="sticky top-0 z-30 bg-gradient-to-b from-skytheme-100 to-white backdrop-blur shadow-md shadow-skytheme-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-lg font-bold tracking-tight text-peach-600 hover:scale-150 hover:underline transition">
+        Frida Carolina
+      </a>
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="text-skytheme-600 hover:text-skytheme-700 hover:scale-150 hover:-translate-y-2 transition">Dasboard</a>
+        <a href="about.html" class="text-skytheme-600 hover:text-skytheme-700 hover:scale-150 hover:-translate-y-2 transition">About Frida</a>
+        <a href="portfolio.html" class="text-peach-600 font-semibold border-b-2 border-peach-500 pb-1">My Portfolio</a>
+        <a href="grade.html" class="text-skytheme-600 hover:text-skytheme-700 hover:scale-150 hover:-translate-y-2 transition">Value Management</a>
+        <a href="myHoliday.html" class="text-skytheme-600 hover:text-skytheme-700 hover:scale-150 hover:-translate-y-2 transition">My Holiday</a>
+        <a href="registration.html" class="px-4 py-2 rounded-lg bg-peach-100 text-white hover:bg-skytheme-700 focus:outline-none focus:ring-2 focus:ring-skytheme-200 transition">
+          Registration
+        </a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-peach-100 focus:outline-none focus:ring-2 focus:ring-skytheme-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-peach-100 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="index.html" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-skytheme-50">Beranda</a>
+      <a href="about.html" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-skytheme-50">Tentang Saya</a>
+      <a href="portfolio.html" class="block py-2 px-3 rounded-lg bg-peach-100 text-peach-600">Portofolio</a>
+      <a href="grade.html" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-skytheme-50">Manajemen Nilai</a>
+      <a href="myHoliday.html" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-skytheme-50">My Holiday</a>
+      <a href="registration.html" class="block py-2 px-3 rounded-lg bg-skytheme-600 text-white text-center">Pendaftaran</a>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="space-y-2">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-skytheme-100 text-skytheme-700 hover:-translate-y-2 hover:shadow-xl transition">
+        2 Jenis Proyek Terpilih
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 hover:-translate-y-2 transition">Portofolio Proyek</h1>
+      <p class="text-slate-600 max-w-2xl hover:scale-110 hover:-translate-y-1 transition">
+        Menampilkan dua jenis proyek utama: <strong>Aplikasi Web</strong> dan <strong>Basis Data &amp; Sistem Informasi</strong>.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Jenis Proyek 1: Aplikasi Web -->
+      <article class="bg-gradient-to-b from-white to-peach-100 rounded-2xl shadow-sm overflow-hidden flex flex-col hover:-translate-y-2 hover:shadow-xl transition">
+        <img
+          src="assets/images/proyek1main.png"
+          alt="Tangkapan layar editor kode dan antarmuka aplikasi web responsif"
+          class="w-full h-56 object-cover"
+        />
+        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-peach-100 text-peach-600">
+                Jenis: Aplikasi Web (Proyek Kelompok)
+              </span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900">Aplikasi Penjualan Laptop &amp; REST API</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Aplikasi web katalog dan transaksi penjualan laptop dengan endpoint Rest.API (GET, POST, PUT, DELETE), 
+              dengan menyediakan pengguna/admin, 
+              serta tampilan antarmuka yang terstruktur.
+            </p>
+            <div class="text-xs text-slate-700 space-y-1 pt-1">
+              <p><strong>Teknologi:</strong> C# ASP.NET Core Web API, HTML5, CSS3, JavaScript, MySQL</p>
+              <p><strong>Kontribusi Pribadi:</strong> Merancang antarmuka halaman, integrasi formulir, dan pengujian alur endpoint API.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-peach-100">
+            <a href="https://github.com/2481005/LaptopStoreApi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-skytheme-700 hover:text-skytheme-600 transition">
+              Lihat Repositori di GitHub &rarr;
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Jenis Proyek 2: Basis Data & Sistem Informasi -->
+      <article class="bg-gradient-to-b from-white to-skytheme-100 rounded-2xl shadow-sm overflow-hidden flex flex-col hover:-translate-y-2 hover:shadow-xl transition">
+        <img
+          src="assets/images/proyek2main.png"
+          alt="Visualisasi data dan skema sistem informasi terstruktur pada layar"
+          class="w-full h-56 object-cover"
+        />
+        <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-skytheme-100 text-skytheme-700">
+                Jenis: Basis Data &amp; Sistem Informasi (Proyek Individu)
+              </span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900">Sistem Basis Data Pemesanan Buket Bunga</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Perancangan basis data relasional untuk mengelola inventaris pejualan buket, pelanggan, 
+              transaksi pembelian-pembatalan, serta otomatis pembaruan stok.
+            </p>
+            <div class="text-xs text-slate-700 space-y-1 pt-1">
+              <p><strong>Teknologi:</strong>MySQL Workbench, SQL (Views, Stored Procedures, Functions, Triggers)</p>
+              <p><strong>Kontribusi Pribadi:</strong> Menyusun skema relasional, menulis query laporan, stored procedure, dan trigger validasi stok.</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-skytheme-100">
+            <a href="assets/proyek2.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-semibold text-skytheme-700 hover:text-peach-600 transition">
+              Lihat Detail SQL &rarr;
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="bg-skytheme-700 text-skytheme-100 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p class="hover:scale-110 transition">&copy; 2026 Frida Carolina (2481005). Hak cipta dilindungi.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-peach-200 transition">Dashboard</a>
+        <a href="about.html" class="hover:text-peach-200 transition">About Frida</a>
+        <a href="portfolio.html" class="hover:text-peach-200 transition">My Portfolio</a>
+        <a href="grade.html" class="hover:text-peach-200 transition">Value Management</a>
+        <a href="registration.html" class="hover:text-peach-200 transition">Registration</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js"></script>
+</body>
+</html>

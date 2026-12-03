@@ -1,0 +1,11 @@
+/* Frida Carolina - 2481005 */
+:root {
+  --peach-soft: #fff3eb;
+  --peach-accent: #f8b5d6;
+  --sky-soft: #e8f4fc;
+  --sky-accent: #38bdf8;
+}
+
+html {
+  scroll-behavior: smooth;
+}

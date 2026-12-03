@@ -1,0 +1,144 @@
+<!-- Frida Carolina - 2481005 -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Value Management System | Frida Carolina</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            peach: {
+              50: "#F4DODC",
+              100: "#EAB9CE",
+              200: "#F69BBE",
+              500: "#ED78A4",
+              600: "#EB5E92"
+            },
+            skytheme: {
+              50: "#DDE8FO",
+              100: "#97CBDC",
+              200: "#018ABD",
+              600: "#004581",
+              700: "#001B48"
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+<body class="bg-peach-50 text-slate-800 antialiased flex flex-col min-h-screen">
+  <header class="sticky top-0 z-30 bg-gradient-to-b from-peach-100 to-white backdrop-blur shadow-md shadow-peach-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-lg font-bold tracking-tight text-peach-600 hover:scale-150 hover:underline transition">
+        Frida Carolina
+      </a>
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="index.html" class="text-skytheme-600 hover:text-skytheme-700 hover:scale-150 hover:-translate-y-2 transition">Dashboard</a>
+        <a href="about.html" class="text-skytheme-600 hover:text-skytheme-700 hover:scale-150 hover:-translate-y-2 transition">About Frida</a>
+        <a href="portfolio.html" class="text-skytheme-600 hover:text-skytheme-700 hover:scale-150 hover:-translate-y-2 transition">My Portfolio</a>
+        <a href="grade.html" class="text-peach-600 font-semibold border-b-2 border-peach-500 pb-1">Value Management</a>
+        <a href="myHoliday.html" class="text-skytheme-600 hover:text-skytheme-700 hover:scale-150 hover:-translate-y-2 transition">My Holiday</a>
+        <a href="registration.html" class="px-4 py-2 rounded-lg bg-peach-200 text-white hover:bg-slate-500 focus:outline-none focus:ring-2 focus:ring-skytheme-200 transition">
+          Registration
+        </a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-peach-100 focus:outline-none focus:ring-2 focus:ring-skytheme-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-peach-100 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="index.html" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-skytheme-50">Dashboard</a>
+      <a href="about.html" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-skytheme-50">About Frida</a>
+      <a href="portfolio.html" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-skytheme-50">My Portfolio</a>
+      <a href="grade.html" class="block py-2 px-3 rounded-lg bg-peach-100 text-peach-600">Value Management</a>
+      <a href="myHoliday.html" class="block py-2 px-3 rounded-lg text-slate-700 hover:bg-skytheme-50">My Holiday</a>
+      <a href="registration.html" class="block py-2 px-3 rounded-lg bg-skytheme-600 text-white text-center">Pendaftaran</a>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="space-y-1">
+      <h1 class="text-3xl font-bold text-slate-900 hover:scale-110 hover:-translate-y-2 hover:text-peach-600 transition">Sistem Manajemen Nilai Siswa</h1>
+      <p class="text-slate-600 text-sm hover:scale-105 hover:translate-y-2 hover:text-skytheme-600 transition">Konversi nilai rata-rata tiga tugas menggunakan standar penilaian resmi UNAI.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section class="lg:col-span-6 bg-gradient-to-b from-peach-100 to-white p-6 rounded-2xl border border-peach-200 shadow-sm hover:scale-110 hover:shadow-xl transition">
+        <form id="grade-form" novalidate class="space-y-4">
+          <div>
+            <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1">Nama Siswa</label>
+            <input id="student-name" type="text" placeholder="Contoh: Frida" class="w-full px-3.5 py-2.5 rounded-xl border border-peach-600 focus:outline-none focus:ring-2 focus:ring-peach-600 hover:-translate-y-2 transition" />
+          </div>
+          <div>
+            <label for="student-nim" class="block text-sm font-semibold text-slate-700 mb-1">Nomor Mahasiswa (NIM)</label>
+            <input id="student-nim" type="text" placeholder="Contoh: 2481005" class="w-full px-3.5 py-2.5 rounded-xl border border-peach-600 focus:outline-none focus:ring-2 focus:ring-peach-600 hover:-translate-y-2 transition" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="task-1" class="block text-sm font-semibold text-slate-700 mb-1">Nilai Tugas 1</label>
+              <input id="task-1" type="number" step="any" placeholder="0 - 100" class="w-full px-3 py-2.5 rounded-xl border border-peach-600 focus:outline-none focus:ring-2 focus:ring-peach-600 hover:-translate-y-2 transition" />
+            </div>
+            <div>
+              <label for="task-2" class="block text-sm font-semibold text-slate-700 mb-1">Nilai Tugas 2</label>
+              <input id="task-2" type="number" step="any" placeholder="0 - 100" class="w-full px-3 py-2.5 rounded-xl border border-peach-600 focus:outline-none focus:ring-2 focus:ring-peach-600 hover:-translate-y-2 transition" />
+            </div>
+            <div>
+              <label for="task-3" class="block text-sm font-semibold text-slate-700 mb-1">Nilai Tugas 3</label>
+              <input id="task-3" type="number" step="any" placeholder="0 - 100" class="w-full px-3 py-2.5 rounded-xl border border-peach-600 focus:outline-none focus:ring-2 focus:ring-peach-600 hover:-translate-y-2 transition" />
+            </div>
+          </div>
+
+          <div id="grade-feedback" role="alert" class="hidden text-sm p-3 rounded-xl"></div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-peach-200 text-white font-semibold hover:bg-peach-600 focus:outline-none focus:ring-2 focus:ring-peach-200 transition">
+              Hitung Nilai
+            </button>
+            <button id="reset-grade-btn" type="button" class="px-5 py-2.5 rounded-xl bg-skytheme-50 text-skytheme-700 font-semibold border border-skytheme-200 hover:bg-skytheme-100 focus:outline-none focus:ring-2 focus:ring-skytheme-200 transition">
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="lg:col-span-6 bg-gradient-to-b from-skytheme-100 to-white p-6 rounded-2xl border border-skytheme-200 shadow-sm space-y-4 hover:scale-110 hover:shadow-xl transition">
+        <h2 class="text-xl font-bold text-skytheme-700">Laporan Nilai Siswa</h2>
+        <div id="grade-result" class="p-4 rounded-xl bg-white border border-skytheme-600 text-sm text-slate-600 hover:-translate-y-2 transition">
+          Masukkan data siswa dan tiga nilai tugas, lalu klik <strong>Hitung Nilai</strong>.
+        </div>
+
+        <div class="pt-2">
+          <h3 class="text-base font-bold text-slate-900 mb-2">Riwayat Perhitungan</h3>
+          <div id="grade-history" class="space-y-2 text-sm text-slate-600">
+            <p class="text-xs text-slate-500">Belum ada perhitungan pada sesi ini.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-peach-600 text-peach-100 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p class="hover:scale-110 transition">&copy; 2026 Frida Carolina (2481005). Hak cipta dilindungi.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-skytheme-200 transition">Dashboard</a>
+        <a href="about.html" class="hover:text-skytheme-200 transition">About Frida</a>
+        <a href="portfolio.html" class="hover:text-skytheme-200 transition">My Portfolio</a>
+        <a href="grade.html" class="hover:text-skytheme-200 transition">Value Management</a>
+        <a href="registration.html" class="hover:text-skytheme-200 transition">Registration</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/grade.js"></script>
+</body>
+</html>
